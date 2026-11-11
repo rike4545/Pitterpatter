@@ -1,3 +1,3 @@
-zendriver>=0.15.0
+zendriver>=0.17.1
 pyotp
 curl_cffi
