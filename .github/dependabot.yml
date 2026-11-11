@@ -17,6 +17,10 @@ updates:
       pip-updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # Major upgrades need a deliberate migration; propose them by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "pip"
     directory: "/tools"
     schedule:
@@ -26,3 +30,7 @@ updates:
       pip-updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # Major upgrades need a deliberate migration; propose them by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
