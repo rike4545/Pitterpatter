@@ -29,11 +29,11 @@ jobs:
         nim: ["2.0.x", "2.2.x", "devel"]
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Cache Nimble Dependencies
         id: cache-nimble
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.nimble/pkgcache
@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload 2.2.x build artifact
         if: matrix.nim == '2.2.x'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: nitter-linux-nim-2.2.x-${{ github.sha }}
           path: |
@@ -79,10 +79,10 @@ jobs:
           sudo apt-get install -y --no-install-recommends libsass-dev libpcre3
 
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Cache pipx (poetry)
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.local/pipx
@@ -96,7 +96,7 @@ jobs:
         run: command -v poetry >/dev/null 2>&1 || pipx install poetry
 
       - name: Setup Python (3.14) with Poetry cache
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.14"
           cache: poetry
@@ -107,7 +107,7 @@ jobs:
         run: poetry sync
 
       - name: Cache Nimble Dependencies
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.nimble/pkgcache
@@ -127,7 +127,7 @@ jobs:
         run: nimble install -y --depsOnly
 
       - name: Download 2.2.x build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: nitter-linux-nim-2.2.x-${{ github.sha }}
           path: .
