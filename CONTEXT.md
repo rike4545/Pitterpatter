@@ -20,6 +20,6 @@ Expected: the image builds; tests match `run-tests.yml` (some are skipped on CI)
 - Open PRs #4, #7, #8 (test and tool dependency bumps).
 
 ## Pick up here
-Merge the dependency PRs if tests pass.
+Check the dependency PRs pass tests so the owner can merge them.
 
 _Last updated: 2026-12-06_
