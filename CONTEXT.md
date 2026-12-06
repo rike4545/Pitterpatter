@@ -11,7 +11,7 @@ Keep it under ~40 lines. Update it at the end of every working session. Keep thi
 
 ## Verify (run before calling anything done)
 ```bash
-docker compose build
+docker build -t nitter .   # compose.yml uses prebuilt images, so build the Dockerfile directly
 pip install -r tests/requirements.txt && pytest tests   # needs a running instance
 ```
 Expected: the image builds; tests match `run-tests.yml` (some are skipped on CI).
