@@ -29,3 +29,6 @@ nimble.develop
 *.pem
 .env.*
 !.env.example
+
+# Python bytecode caches (tools/ and tests/ both generate them)
+__pycache__/
